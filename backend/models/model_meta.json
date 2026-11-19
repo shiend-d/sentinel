@@ -1,0 +1,38 @@
+{
+  "model_name": "XGBoost (all data + scale_pos_weight)",
+  "model_file": "sentinelqr_model.ubj",
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "count_dots",
+    "count_hyphens",
+    "count_at",
+    "count_question",
+    "count_percent",
+    "count_equal",
+    "count_digits",
+    "count_subdirs",
+    "has_ip_address",
+    "is_shortened",
+    "suspicious_keywords_count",
+    "shannon_entropy"
+  ],
+  "n_features": 15,
+  "threshold": 0.55,
+  "threshold_selection": "max_f1",
+  "target_recall": 0.93,
+  "trained_at": "2026-11-18T18:06:08.421395+00:00",
+  "python_version": "3.12.15",
+  "xgboost_version": "3.4.1",
+  "sklearn_version": "1.9.1",
+  "scale_pos_weight": 2.0558513378902896,
+  "training_dataset": {
+    "clean_pool_rows": 630755,
+    "test_rows": 8000,
+    "train_pool_rows": 622755,
+    "train_benign": 418964,
+    "train_malicious": 203791,
+    "scale_pos_weight": 2.0558513378902896
+  }
+}

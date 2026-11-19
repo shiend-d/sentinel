@@ -1,0 +1,708 @@
+{
+  "dataset": {
+    "input": {
+      "path": "/home/shiend/Documents/SCHOOL/Semester_5/KI/UAS/capstone-ki/dataset/malicious_phish_cleaned.csv",
+      "sha256": "268b423a5abf1d1e16c62b5f1e9dd0e233097fe3f2bc1d074b49d747393eb58b"
+    },
+    "config": {
+      "sample_per_class": 100000,
+      "train_per_class": 100000,
+      "test_per_class": 4000,
+      "seed": 42,
+      "label_map": {
+        "benign": 0,
+        "phishing": 1,
+        "defacement": 1,
+        "malware": 1
+      },
+      "production_model": "all_data_scale_pos_weight",
+      "scale_pos_weight": 2.0558513378902896
+    },
+    "raw": {
+      "rows": 641125,
+      "label_counts": {
+        "benign": 428080,
+        "defacement": 95308,
+        "phishing": 94092,
+        "malware": 23645
+      }
+    },
+    "after_label_filter": {
+      "rows": 641125,
+      "label_counts": {
+        "benign": 428080,
+        "malicious": 213045
+      },
+      "source_type_counts": {
+        "benign": 428080,
+        "defacement": 95308,
+        "phishing": 94092,
+        "malware": 23645
+      }
+    },
+    "after_invalid_filter": {
+      "rows": 640801,
+      "dropped_invalid": 324,
+      "label_counts": {
+        "benign": 427937,
+        "malicious": 212864
+      }
+    },
+    "after_conflict_and_dedup": {
+      "rows": 630755,
+      "conflict_groups": 4050,
+      "conflict_rows_dropped": 8238,
+      "duplicate_rows_collapsed": 1808,
+      "label_counts": {
+        "benign": 422964,
+        "malicious": 207791
+      },
+      "conflict_examples": [
+        {
+          "normalized_url": "pastehtml.com/view/b2i243gkw.html",
+          "rows": [
+            {
+              "url": "http://pastehtml.com/view/b2i243gkw.html",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "pastehtml.com/view/b2i243gkw.html",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "ksra.ca/form/use/verify/form1.html",
+          "rows": [
+            {
+              "url": "http://www.ksra.ca/form/use/verify/form1.html",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "www.ksra.ca/form/use/verify/form1.html",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "lappiramis.hu/wordpress/wp-content/themes/twentyeleven/inc/images/index.htm",
+          "rows": [
+            {
+              "url": "http://www.lappiramis.hu/wordpress/wp-content/themes/twentyeleven/inc/images/index.htm",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "http://lappiramis.hu/wordpress/wp-content/themes/twentyeleven/inc/images/index.htm",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "lappiramis.hu/wordpress/wp-content/themes/twentyeleven/inc/images/index.htm",
+              "type": "benign",
+              "label": 0
+            },
+            {
+              "url": "www.lappiramis.hu/wordpress/wp-content/themes/twentyeleven/inc/images/index.htm",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "habbomoedasgeraa.blogspot.com/",
+          "rows": [
+            {
+              "url": "http://habbomoedasgeraa.blogspot.com/",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "habbomoedasgeraa.blogspot.com/",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "pastehtml.com/view/bfzi0ah2a.html",
+          "rows": [
+            {
+              "url": "http://pastehtml.com/view/bfzi0ah2a.html",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "pastehtml.com/view/bfzi0ah2a.html",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "mikteks.biz/s7xide/webscr_prim.php?bwlrdgvrcy5iaxo=uhsdsusu5485757kujhnn546221oplkj988777aop784mtm1mdkxodc4oa==",
+          "rows": [
+            {
+              "url": "http://mikteks.biz/S7XIde/webscr_prim.php?bWlrdGVrcy5iaXo=uhsdsusu5485757kUJHNN546221oPLKj988777AOP784MTM1MDkxODc4OA==",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "mikteks.biz/S7XIde/webscr_prim.php?bWlrdGVrcy5iaXo=uhsdsusu5485757kUJHNN546221oPLKj988777AOP784MTM1MDkxODc4OA==",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "creditmaster.eu/7416077659/241250503/",
+          "rows": [
+            {
+              "url": "http://creditmaster.eu/7416077659/241250503/",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "creditmaster.eu/7416077659/241250503/",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "pastehtml.com/view/bfza8l1z0.html",
+          "rows": [
+            {
+              "url": "http://pastehtml.com/view/bfza8l1z0.html",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "pastehtml.com/view/bfza8l1z0.html",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "jjscdc.cn/adfile/login.html?us.battle.net/login/en/?ref=us.battle.net/d3/en/index",
+          "rows": [
+            {
+              "url": "http://www.jjscdc.cn/adfile/login.html?us.battle.net/login/en/?ref=us.battle.net/d3/en/index",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "www.jjscdc.cn/adfile/login.html?us.battle.net/login/en/?ref=us.battle.net/d3/en/index",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "netvanduc.vn/components/com_contact/views/contact/frm.htm",
+          "rows": [
+            {
+              "url": "http://netvanduc.vn/components/com_contact/views/contact/frm.htm",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "netvanduc.vn/components/com_contact/views/contact/frm.htm",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "xmadwater.com.cn/js/?app=com-d3&us.battle.net/login/en/?ref=us.battle.net/d3/en/index",
+          "rows": [
+            {
+              "url": "http://www.xmadwater.com.cn/js/?app=com-d3&us.battle.net/login/en/?ref=us.battle.net/d3/en/index",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "www.xmadwater.com.cn/js/?app=com-d3&us.battle.net/login/en/?ref=us.battle.net/d3/en/index",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "greenranca.ro/music/remax/remax/index.htm",
+          "rows": [
+            {
+              "url": "http://greenranca.ro/music/remax/remax/index.htm",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "greenranca.ro/music/remax/remax/index.htm",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "bestcontractorsus.com/~everythi/klm/5632fa230292f8bb5eb1b3c22c353bbe/",
+          "rows": [
+            {
+              "url": "http://www.bestcontractorsus.com/~everythi/klm/5632fa230292f8bb5eb1b3c22c353bbe/",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "www.bestcontractorsus.com/~everythi/klm/5632fa230292f8bb5eb1b3c22c353bbe/",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "us.battle.net.login.en.rrweb.asia/login/en/login.html?amp",
+          "rows": [
+            {
+              "url": "http://us.battle.net.login.en.rrweb.asia/login/en/login.html?amp",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "us.battle.net.login.en.rrweb.asia/login/en/login.html?amp",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "pastehtml.com/view/bbdr3wk73.html",
+          "rows": [
+            {
+              "url": "http://pastehtml.com/view/bbdr3wk73.html",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "pastehtml.com/view/bbdr3wk73.html",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "bank0famerica-com.z2.newmail.ru/secure_membin_bankofameri_caemail_id43432gjg98987ihgwq72k9878e.htm?securelogin=yes?ssl_encryptlink=yes&amp;source=bankofamericaemaildefaultaspx?refererident=341348b3767313d1683678cadd124hj8s748fghhjc1ajkcb&amp;cookieid=43562714&amp;nocachelocal",
+          "rows": [
+            {
+              "url": "http://bank0famerica-com.z2.newmail.ru/secure_membin_BankOfAmeri_caemail_id43432gjg98987ihgwq72k9878e.htm?securelogin=yes?ssl_encryptlink=yes&amp;source=bankofamericaEMAILdefaultaspx?refererident=341348B3767313d1683678CADD124HJ8S748FGHHJC1AjkCB&amp;cookieid=43562714&amp;nocachelocal",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "bank0famerica-com.z2.newmail.ru/secure_membin_BankOfAmeri_caemail_id43432gjg98987ihgwq72k9878e.htm?securelogin=yes?ssl_encryptlink=yes&amp;source=bankofamericaEMAILdefaultaspx?refererident=341348B3767313d1683678CADD124HJ8S748FGHHJC1AjkCB&amp;cookieid=43562714&amp;nocachelocal",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "sputnik.ee/js/signon.bankofamerica.com/index.html",
+          "rows": [
+            {
+              "url": "http://sputnik.ee/js/signon.bankofamerica.com/index.html",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "sputnik.ee/js/signon.bankofamerica.com/index.html",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "pastehtml.com/view/b9xaugqjm.html",
+          "rows": [
+            {
+              "url": "http://pastehtml.com/view/b9xaugqjm.html",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "pastehtml.com/view/b9xaugqjm.html",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "rs.qqgo.asia/m=weblogin/index.htm",
+          "rows": [
+            {
+              "url": "http://rs.qqgo.asia/m=weblogin/index.htm",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "rs.qqgo.asia/m=weblogin/index.htm",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        },
+        {
+          "normalized_url": "in3h.com/panel-my-account-configeration-all-limited/panel-my-account-configeration-all-limited/nirvana.php?cmd=_login-run&amp;dispatch=c69d8cfe7d649b9c189a67404a994326c69d8cfe7d649b9c189a67404a994326",
+          "rows": [
+            {
+              "url": "http://www.in3h.com/panel-my-account-configeration-all-limited/panel-my-account-configeration-all-limited/nirvana.php?cmd=_login-run&amp;dispatch=c69d8cfe7d649b9c189a67404a994326c69d8cfe7d649b9c189a67404a994326",
+              "type": "phishing",
+              "label": 1
+            },
+            {
+              "url": "www.in3h.com/panel-my-account-configeration-all-limited/panel-my-account-configeration-all-limited/nirvana.php?cmd=_login-run&amp;dispatch=c69d8cfe7d649b9c189a67404a994326c69d8cfe7d649b9c189a67404a994326",
+              "type": "benign",
+              "label": 0
+            }
+          ]
+        }
+      ]
+    },
+    "sample": {
+      "rows": 630755,
+      "label_counts": {
+        "benign": 422964,
+        "malicious": 207791
+      }
+    },
+    "split": {
+      "train_rows": 622755,
+      "test_rows": 8000,
+      "train_label_counts": {
+        "benign": 418964,
+        "malicious": 203791
+      },
+      "test_label_counts": {
+        "benign": 4000,
+        "malicious": 4000
+      },
+      "normalized_url_overlap": 0
+    },
+    "output": {
+      "train": "/home/shiend/Documents/SCHOOL/Semester_5/KI/UAS/capstone-ki/backend/data/processed/train.csv",
+      "test": "/home/shiend/Documents/SCHOOL/Semester_5/KI/UAS/capstone-ki/backend/data/processed/test.csv"
+    }
+  },
+  "main_model": "xgboost",
+  "models": {
+    "xgboost": {
+      "validation": {
+        "threshold": 0.55,
+        "accuracy": 0.856755946646113,
+        "precision": 0.7719276041007468,
+        "recall": 0.7980633975596192,
+        "f1": 0.784777958277709,
+        "roc_auc": 0.9325713495962038,
+        "confusion_matrix": {
+          "tn": 55637,
+          "fp": 7208,
+          "fn": 6173,
+          "tp": 24396
+        },
+        "support": {
+          "benign": 62845,
+          "malicious": 30569
+        }
+      },
+      "test": {
+        "threshold": 0.55,
+        "accuracy": 0.835625,
+        "precision": 0.8715748685303072,
+        "recall": 0.78725,
+        "f1": 0.8272691448837514,
+        "roc_auc": 0.92846975,
+        "confusion_matrix": {
+          "tn": 3536,
+          "fp": 464,
+          "fn": 851,
+          "tp": 3149
+        },
+        "support": {
+          "benign": 4000,
+          "malicious": 4000
+        }
+      },
+      "training_seconds": 55.39365434799765,
+      "threshold_selection": "max_f1",
+      "scale_pos_weight": 2.0558513378902896
+    },
+    "random_forest": {
+      "validation": {
+        "threshold": 0.52,
+        "accuracy": 0.8618408375618216,
+        "precision": 0.7793805953623738,
+        "recall": 0.8059472014131964,
+        "f1": 0.7924412994532003,
+        "roc_auc": 0.936171314877712,
+        "confusion_matrix": {
+          "tn": 55871,
+          "fp": 6974,
+          "fn": 5932,
+          "tp": 24637
+        },
+        "support": {
+          "benign": 62845,
+          "malicious": 30569
+        }
+      },
+      "test": {
+        "threshold": 0.52,
+        "accuracy": 0.842625,
+        "precision": 0.8776522457977404,
+        "recall": 0.79625,
+        "f1": 0.8349718180626556,
+        "roc_auc": 0.9331663125,
+        "confusion_matrix": {
+          "tn": 3556,
+          "fp": 444,
+          "fn": 815,
+          "tp": 3185
+        },
+        "support": {
+          "benign": 4000,
+          "malicious": 4000
+        }
+      },
+      "training_seconds": 47.133818109,
+      "threshold_selection": "max_f1",
+      "class_weight": "balanced_subsample",
+      "note": "RF dievaluasi pada split all-data yang sama dengan XGBoost produksi."
+    },
+    "baseline_rule": {
+      "test": {
+        "threshold": 0.5,
+        "accuracy": 0.485375,
+        "precision": 0.4756351520199917,
+        "recall": 0.2855,
+        "f1": 0.35681924699265744,
+        "roc_auc": 0.48537499999999995,
+        "confusion_matrix": {
+          "tn": 2741,
+          "fp": 1259,
+          "fn": 2858,
+          "tp": 1142
+        },
+        "support": {
+          "benign": 4000,
+          "malicious": 4000
+        }
+      },
+      "description": "IP mentah atau kata kunci sensitif atau >=3 hyphen atau shortener atau simbol @.",
+      "note": "Baseline tidak memakai data latih; dievaluasi pada test set 8.000 yang sama."
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "path_length",
+      "gain": 191.10902404785156,
+      "gain_normalized": 0.07619067780910498,
+      "mean_abs_shap": 0.788589690681586,
+      "mean_abs_shap_normalized": 0.21152629982721985
+    },
+    {
+      "feature": "count_dots",
+      "gain": 121.5631332397461,
+      "gain_normalized": 0.0484643651145207,
+      "mean_abs_shap": 0.4509566689099538,
+      "mean_abs_shap_normalized": 0.12096175829344834
+    },
+    {
+      "feature": "url_length",
+      "gain": 56.64927291870117,
+      "gain_normalized": 0.022584734146243676,
+      "mean_abs_shap": 0.39060398877677655,
+      "mean_abs_shap_normalized": 0.1047731379448957
+    },
+    {
+      "feature": "count_digits",
+      "gain": 75.99805450439453,
+      "gain_normalized": 0.030298638767645457,
+      "mean_abs_shap": 0.3463190989518025,
+      "mean_abs_shap_normalized": 0.0928944398162954
+    },
+    {
+      "feature": "count_equal",
+      "gain": 228.15321350097656,
+      "gain_normalized": 0.09095932579621305,
+      "mean_abs_shap": 0.3342953317467109,
+      "mean_abs_shap_normalized": 0.08966926071881232
+    },
+    {
+      "feature": "count_subdirs",
+      "gain": 89.01191711425781,
+      "gain_normalized": 0.03548696003138537,
+      "mean_abs_shap": 0.296224909533139,
+      "mean_abs_shap_normalized": 0.07945749198932682
+    },
+    {
+      "feature": "hostname_length",
+      "gain": 48.04898452758789,
+      "gain_normalized": 0.019156001227233908,
+      "mean_abs_shap": 0.25749267710952334,
+      "mean_abs_shap_normalized": 0.06906820348425634
+    },
+    {
+      "feature": "shannon_entropy",
+      "gain": 29.01654052734375,
+      "gain_normalized": 0.01156821296884509,
+      "mean_abs_shap": 0.2313111077343674,
+      "mean_abs_shap_normalized": 0.06204542527774723
+    },
+    {
+      "feature": "count_hyphens",
+      "gain": 48.38996505737305,
+      "gain_normalized": 0.019291942153171208,
+      "mean_abs_shap": 0.22428014517495093,
+      "mean_abs_shap_normalized": 0.060159484449467254
+    },
+    {
+      "feature": "has_ip_address",
+      "gain": 1363.5059814453125,
+      "gain_normalized": 0.5435977994271756,
+      "mean_abs_shap": 0.2054021731291432,
+      "mean_abs_shap_normalized": 0.05509577689371662
+    },
+    {
+      "feature": "suspicious_keywords_count",
+      "gain": 59.90854263305664,
+      "gain_normalized": 0.023884128405288467,
+      "mean_abs_shap": 0.09002111042997103,
+      "mean_abs_shap_normalized": 0.024146692025774866
+    },
+    {
+      "feature": "count_percent",
+      "gain": 56.723472595214844,
+      "gain_normalized": 0.02261431581395905,
+      "mean_abs_shap": 0.06093953909351097,
+      "mean_abs_shap_normalized": 0.016346035676024825
+    },
+    {
+      "feature": "count_question",
+      "gain": 71.33658599853516,
+      "gain_normalized": 0.028440220794885084,
+      "mean_abs_shap": 0.04162171395121618,
+      "mean_abs_shap_normalized": 0.011164344713862885
+    },
+    {
+      "feature": "count_at",
+      "gain": 49.690704345703125,
+      "gain_normalized": 0.019810516346747683,
+      "mean_abs_shap": 0.006997831382433504,
+      "mean_abs_shap_normalized": 0.0018770539313817099
+    },
+    {
+      "feature": "is_shortened",
+      "gain": 19.193910598754883,
+      "gain_normalized": 0.007652161197580762,
+      "mean_abs_shap": 0.0030368856558410473,
+      "mean_abs_shap_normalized": 0.0008145949577697371
+    }
+  ],
+  "shap": {
+    "method": "tree_shap_pred_contribs",
+    "base_value_logit": 0.002830051351338625,
+    "additivity_max_abs_error": 1.3147000572644174e-05,
+    "computed_seconds": 8.654526073998568
+  },
+  "timing": {
+    "inference_features_model_shap_ms_mean": 6.575597830087645,
+    "inference_features_model_shap_ms_p95": 11.928222298956824,
+    "inference_sample_count": 200,
+    "target_ms": 500
+  },
+  "test_cases": [
+    {
+      "code": "TC-01",
+      "file": "TC01_aman_blog.png",
+      "url": "https://www.bacaanringan.com/artikel/tentang-qr-code",
+      "expected": 0,
+      "purpose": "True Negative pada blog kecil yang tampak wajar",
+      "predicted": 0,
+      "probability": 0.3883095681667328,
+      "outcome": "TN"
+    },
+    {
+      "code": "TC-02",
+      "file": "TC02_aman_perpustakaan.png",
+      "url": "https://www.perpustakaankota.org/pengumuman",
+      "expected": 0,
+      "purpose": "Kestabilan pada domain organisasi yang jarang dikenal",
+      "predicted": 0,
+      "probability": 0.5277711749076843,
+      "outcome": "TN"
+    },
+    {
+      "code": "TC-03",
+      "file": "TC03_phishing_ip_dana.png",
+      "url": "http://198.51.100.7/dana-kaget/verifikasi-akun",
+      "expected": 1,
+      "purpose": "True Positive: IP mentah dan umpan e-wallet",
+      "predicted": 1,
+      "probability": 0.9994004964828491,
+      "outcome": "TP"
+    },
+    {
+      "code": "TC-04",
+      "file": "TC04_phishing_typosquat.png",
+      "url": "http://login-mobile-update.xyz/auth?id=99",
+      "expected": 1,
+      "purpose": "Domain tiruan dengan banyak tanda hubung dan query",
+      "predicted": 1,
+      "probability": 0.7591166496276855,
+      "outcome": "TP"
+    },
+    {
+      "code": "TC-05",
+      "file": "TC05_jebakan_FP_shortlink.png",
+      "url": "https://shorturl.at/kelas-belajar",
+      "expected": 0,
+      "purpose": "Potensi False Positive akibat URL shortener",
+      "predicted": 1,
+      "probability": 0.8260586857795715,
+      "outcome": "FP"
+    },
+    {
+      "code": "TC-06",
+      "file": "TC06_jebakan_FN_cloud.png",
+      "url": "https://sso-akademik-cloud.com/login",
+      "expected": 1,
+      "purpose": "Potensi False Negative: subdomain cloud bersih",
+      "predicted": 1,
+      "probability": 0.681943416595459,
+      "outcome": "TP"
+    },
+    {
+      "code": "TC-07",
+      "file": "TC07_malware_download.png",
+      "url": "http://update-driver-free.xyz/setup.exe",
+      "expected": 1,
+      "purpose": "Uji cakupan kelas malware: umpan unduhan dan eksekusi",
+      "predicted": 1,
+      "probability": 0.9072231650352478,
+      "outcome": "TP"
+    },
+    {
+      "code": "TC-08",
+      "file": "TC08_aman_download.png",
+      "url": "https://docs.halamanweb.com/download/panduan",
+      "expected": 0,
+      "purpose": "Uji False Positive: kata 'download' pada domain kecil",
+      "predicted": 1,
+      "probability": 0.587226152420044,
+      "outcome": "FP"
+    }
+  ],
+  "threshold_note": "Model produksi: all clean data + scale_pos_weight, threshold 0.55 dipilih otomatis dari validation (F1 maksimum). RF juga dilatih pada all clean data."
+}

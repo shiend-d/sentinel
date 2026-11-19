@@ -39,3 +39,35 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+#etc
+/temp/
+
+# dataset and generated training artifacts
+/dataset/
+/backend/.venv/
+/backend/data/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.ipynb_checkpoints/
+
+# optional experiment artifacts (reproducible; production model/metrics stay tracked)
+/backend/models/experiments/
+/backend/assets/experiments/
+
+# logs and editor/OS files
+*.log
+.vscode/
+.idea/
+Thumbs.db
+
+# generic build/cache output
+/dist/
+/.turbo/
+.eslintcache
