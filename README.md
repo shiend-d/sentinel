@@ -37,18 +37,16 @@ dataset/malicious_phish_cleaned.csv
 ## Prasyarat
 
 - Node.js 22+ dan npm.
-- Python 3.12. Environment ini memakai NixOS; Python sistem 3.14 belum tentu kompatibel dengan wheel XGBoost/OpenCV.
-- Dataset `dataset/malicious_phish_cleaned.csv` (tidak di-commit ke git).
+- Python 3.12. Di NixOS gunakan Python 3.12 dari Nix; di Windows gunakan `py -3.12`.
+- Dataset `dataset/malicious_phish_cleaned.csv` (tidak di-commit ke git). Dataset hanya diperlukan untuk training ulang; menjalankan aplikasi cukup memakai model dan metrik yang sudah ada.
 
 ## Setup
 
+**NixOS:**
+
 ```bash
 npm install
-
-# Buat venv dengan Python 3.12 dari Nix
 nix-shell -p python312 --run 'python3.12 -m venv backend/.venv'
-
-# Install dependensi backend (xGBoost dipasang tanpa dependensi GPU NCCL)
 uv pip install --python backend/.venv/bin/python -r backend/requirements.txt
 uv pip install --python backend/.venv/bin/python --no-deps -r backend/requirements-xgboost.txt
 ```
@@ -58,17 +56,37 @@ uv pip install --python backend/.venv/bin/python --no-deps -r backend/requiremen
 > numpy/OpenCV/XGBoost bisa dimuat. Instalasi XGBoost memakai `--no-deps` supaya tidak
 > mengunduh `nvidia-nccl-cu13` yang hanya untuk GPU.
 
-Letakkan dataset di `dataset/malicious_phish_cleaned.csv`, lalu jalankan:
+**Windows (PowerShell/CMD):**
+
+```bat
+npm install
+py -3.12 -m venv backend\.venv
+backend\.venv\Scripts\python -m pip install -r backend\requirements.txt
+backend\.venv\Scripts\python -m pip install --no-deps -r backend\requirements-xgboost.txt
+```
+
+**macOS/Linux non-NixOS:**
 
 ```bash
-npm run train          # prepare dataset + training + evaluasi
+npm install
+python3.12 -m venv backend/.venv
+backend/.venv/bin/python -m pip install -r backend/requirements.txt
+backend/.venv/bin/python -m pip install --no-deps -r backend/requirements-xgboost.txt
+```
+
+`scripts/run-python.mjs` otomatis memilih venv Python yang benar: wrapper NixOS di NixOS, `.venv/Scripts/python.exe` di Windows, atau `.venv/bin/python` di Unix.
+
+Untuk **menjalankan aplikasi**, dataset tidak perlu ada. Untuk **training ulang**, letakkan dataset di `dataset/malicious_phish_cleaned.csv` lalu jalankan:
+
+```bash
+npm run train          # prepare --save-pool + XGBoost all-data + promote
 npm run generate:qr    # buat 8 gambar QR uji di public/test_qr
 ```
 
 `npm run train` menghasilkan:
 
-- `backend/data/processed/train.csv`, `test.csv`, `stats.json`
-- `backend/models/sentinelqr_model.ubj`, `model_meta.json`, `random_forest_model.joblib`
+- `backend/data/processed/clean_pool.csv`, `train.csv`, `test.csv`, `stats.json`
+- `backend/models/sentinelqr_model.ubj`, `model_meta.json`
 - `backend/assets/metrics.json`, `confusion_matrix.png`, `feature_importance*.png`
 
 ## Menjalankan aplikasi
@@ -78,6 +96,8 @@ npm run dev
 ```
 
 Perintah ini menjalankan FastAPI di `http://127.0.0.1:8000` dan Next.js di `http://localhost:3000`.
+
+`npm run dev` memakai `scripts/dev.mjs`, jadi berjalan di Windows, macOS, dan Linux. Di Windows pastikan `backend\.venv` sudah dibuat; `scripts/run-python.mjs` otomatis memakai `backend\.venv\Scripts\python.exe`.
 
 Terpisah:
 

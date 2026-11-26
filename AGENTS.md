@@ -244,16 +244,34 @@ Kenapa `--no-deps` untuk XGBoost:
 
 - XGBoost 3.4.1 menarik `nvidia-nccl-cu13` di Linux. Itu hanya untuk GPU dan membuat instalasi sangat lambat/besar. CPU tidak membutuhkannya.
 
-Wrapper NixOS:
+Runner Python lintas-OS:
 
-- `scripts/nix-python.sh` menambahkan `libstdc++`, `libgomp`, `libgcc_s`, `glib`, dan `zlib` 64-bit dari `/nix/store` ke `LD_LIBRARY_PATH`, lalu exec `backend/.venv/bin/python`.
-- Semua perintah Python backend harus lewat wrapper ini (sudah dipakai `package.json`).
-- Jangan pilih library 32-bit; wrapper memfilter `x86-64`.
+- `scripts/run-python.mjs` memilih interpreter:
+  - NixOS (`/nix/store` ada): delegasi ke `scripts/nix-python.sh`.
+  - Windows: `backend/.venv/Scripts/python.exe`.
+  - macOS/Linux non-NixOS: `backend/.venv/bin/python`.
+- `scripts/nix-python.sh` menambahkan `libstdc++`, `libgomp`, `libgcc_s`, `glib`, dan `zlib` 64-bit dari `/nix/store` ke `LD_LIBRARY_PATH`, lalu exec Python.
+- Semua perintah Python backend lewat `scripts/run-python.mjs` (sudah dipakai `package.json`).
+- `scripts/dev.mjs` menyalakan backend + frontend dan mematikan keduanya saat keluar; `scripts/dev.sh` kini hanya memanggil Node runner ini.
+- Jangan pilih library 32-bit; wrapper NixOS memfilter `x86-64`.
+
+Windows (lokal):
+
+```bat
+py -3.12 -m venv backend\.venv
+backend\.venv\Scripts\python -m pip install -r backend\requirements.txt
+backend\.venv\Scripts\python -m pip install --no-deps -r backend\requirements-xgboost.txt
+npm install
+npm run dev
+```
+
+- Dataset tidak diperlukan untuk menjalankan aplikasi; hanya untuk `npm run train`.
+- Webcam hanya berjalan di `localhost`/HTTPS, bukan `http://IP-LAN`.
 
 Perintah npm:
 
 ```bash
-npm run dev          # backend 8000 + Next 3000 (scripts/dev.sh)
+npm run dev          # backend 8000 + Next 3000 (scripts/dev.mjs, lintas-OS)
 npm run dev:web      # Next saja
 npm run dev:api      # backend saja
 npm run dataset:prepare
@@ -271,7 +289,8 @@ Catatan:
 - `scripts.train_rf_all_data.py` adalah eksperimen RF opsional dan berat; tidak dipanggil oleh `npm run train` dan tidak dipakai aplikasi.
 - `npm run train` menimpa `sentinelqr_model.ubj`, `model_meta.json`, `metrics.json`, `test_cases`, dan grafik.
 - Setelah training, restart backend (`npm run dev:api`) agar model baru termuat.
-- `scripts/dev.sh` menyalakan backend + frontend dan mematikan backend saat keluar.
+- `scripts/dev.mjs` menyalakan backend + frontend dan mematikan keduanya saat keluar; `scripts/dev.sh` hanya wrapper Unix untuk runner Node ini.
+- Di Windows, `desktop.ini` di-ignore; `.venv` harus dibuat ulang di Windows (tidak portabel dari NixOS).
 
 Artefak penting:
 
