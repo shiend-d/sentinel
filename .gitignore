@@ -44,7 +44,6 @@ next-env.d.ts
 /temp/
 
 # dataset and generated training artifacts
-/dataset/
 /backend/.venv/
 /backend/data/
 __pycache__/
